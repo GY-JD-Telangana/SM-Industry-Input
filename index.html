@@ -7,7 +7,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
@@ -22,7 +22,7 @@
             <div class="h-3 bg-indigo-600"></div>
             <div class="p-6 sm:p-8">
                 <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">MTD Industry Collection</h1>
-                <p class="mt-2 text-slate-500 text-sm sm:text-base">RecordIndustry and district TR logs.</p>
+                <p class="mt-2 text-slate-500 text-sm sm:text-base">Record brand retails and sales loss data quickly and securely.</p>
                 <div class="mt-4 flex items-center gap-2 text-xs text-indigo-600 bg-indigo-50 font-medium px-3 py-1.5 rounded-lg w-fit">
                     <span class="flex h-2 w-2 relative">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
@@ -41,7 +41,7 @@
                 <label for="smName" class="block text-sm font-semibold text-slate-900">
                     SM Name <span class="text-rose-500">*</span>
                 </label>
-                <p class="text-xs text-slate-400">Please select your name to load your assigned district TR input fields below.</p>
+                <p class="text-xs text-slate-400">Please select your name from the list below.</p>
                 <div class="relative">
                     <select id="smName" required class="block w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 px-4 text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm transition-all duration-200 appearance-none cursor-pointer">
                         <option value="" disabled selected>Choose Staff Member</option>
@@ -237,18 +237,6 @@
                 </div>
             </div>
 
-            <!-- DYNAMIC REGIONAL TR CARD -->
-            <div id="dynamicCard" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6 hidden transition-all duration-300 scale-95 opacity-0">
-                <div class="border-b border-slate-100 pb-4">
-                    <h2 class="text-lg font-bold text-slate-900">Territory TR Tracker</h2>
-                    <p class="text-xs text-slate-400 mt-1">Please enter the current running TR number for your assigned districts (All fields are mandatory).</p>
-                </div>
-                
-                <div id="dynamicFieldsContainer" class="space-y-4">
-                    <!-- Dynamically loaded inputs will appear here -->
-                </div>
-            </div>
-
             <!-- SUBMIT ACTION -->
             <div class="pt-2">
                 <button type="submit" class="w-full flex justify-center items-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold py-4 px-6 rounded-2xl text-base shadow-md shadow-indigo-100 hover:shadow-lg transition-all duration-200 cursor-pointer">
@@ -289,72 +277,7 @@
         // DEPLOYMENT WEB APP URL FROM GOOGLE APPS SCRIPT
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbybzCq4SOCNopVD9cGG11PCgaBE-zZ3DwUi0QXyQqwK0yVE6jrT9GxwkFcRLKejrHwjrQ/exec";
 
-        // 12 staff members territory details mapping
-        const smTerritoryMapping = {
-            "Sanjeev Reddy": [
-                { id: "tr_tg33", label: "Current TR number in JOGULAMBA" },
-                { id: "tr_tg31", label: "Current TR number in Nagarkurnool" },
-                { id: "tr_tg32", label: "Current TR number in Narayanpet" },
-                { id: "tr_tg30", label: "Current TR number in Wanaparthy" },
-                { id: "tr_tg06", label: "Current TR number in MAHABOOBNAGAR" }
-            ],
-            "Ganesh": [
-                { id: "tr_tg01", label: "Current TR number in Adilabad" },
-                { id: "tr_tg18", label: "Current TR number in Nirmal" }
-            ],
-            "Hanumandlu": [
-                { id: "tr_tg17", label: "Current TR number in Kamareddy" }
-            ],
-            "K Praveen Reddy": [
-                { id: "tr_tg27", label: "Current TR number in Jangoan" },
-                { id: "tr_tg26", label: "Current TR number in Mahabubabad" }
-            ],
-            "K Nageshwar Rao": [
-                { id: "tr_tg03", label: "Current TR number in HANUMAKONDA" },
-                { id: "tr_tg25", label: "Current TR number in JAYASHANKAR" },
-                { id: "tr_tg24", label: "Current TR number in WARANGAL" },
-                { id: "tr_tg37", label: "Current TR number in MULUGU" }
-            ],
-            "K Vijay Bhaskar": [
-                
-                { id: "tr_tg02", label: "Current TR number in Karimnagar" },
-                { id: "tr_tg21", label: "Current TR number in JAGITYAL" },
-                { id: "tr_tg23", label: "Current TR number in RAJANNA" }
-            ],
-            "Narasiah": [
-                { id: "tr_tg16", label: "Current TR number in Nizamabad" }
-            ],
-            "Prajapathi": [
-                { id: "tr_tg05", label: "Current TR number in Nalgonda" },
-                { id: "tr_tg15", label: "Current TR number in YADADRI" }
-            ],
-            "Rami Reddy": [
-                { id: "tr_tg29", label: "Current TR number in Suryapet" },
-                { id: "tr_tg28", label: "Current TR number in BHADRADRI" },
-                { id: "tr_tg04", label: "Current TR number in Khammam" }
-            ],
-            "K Srinivas": [
-                { id: "tr_tg09", label: "Current TR number in Hyderabad" },
-                { id: "tr_tg08", label: "Current TR number in MEDCHAL M-GIRI" },
-                { id: "tr_ts07", label: "Current TR number in Ranga Reddy" },
-                { id: "tr_tg34", label: "Current TR number in Vikarabad" }
-            ],
-            "Venkat Reddy": [
-                { id: "tr_tg36", label: "Current TR number in Siddipet" },
-                { id: "tr_tg35", label: "Current TR number in Medak" },
-                { id: "tr_tg15_2", label: "Current TR number in Sangareddy" }
-            ],
-            "K Vijay Kumar": [
-                { id: "tr_tg19", label: "Current TR number in MANCHERIYAL" },
-                
-                { id: "tr_tg22", label: "Current TR number in Peddapalli" },
-                { id: "tr_tg20", label: "Current TR number in KOMRAMBHEEM" }
-            ]
-        };
-
         const smSelect = document.getElementById('smName');
-        const dynamicCard = document.getElementById('dynamicCard');
-        const dynamicFieldsContainer = document.getElementById('dynamicFieldsContainer');
 
         // Handle Live Computations
         function calculateLiveMetrics() {
@@ -388,48 +311,6 @@
 
         // Attach listeners to input changes
         document.getElementById('submissionForm').addEventListener('input', calculateLiveMetrics);
-
-        // Handle SM select changes to build territory fields dynamically
-        smSelect.addEventListener('change', function() {
-            const selectedSM = this.value;
-            const fields = smTerritoryMapping[selectedSM];
-
-            if (fields && fields.length > 0) {
-                // Clear container first
-                dynamicFieldsContainer.innerHTML = '';
-
-                // Build each dependent textbox dynamically with required fields (type set to text)
-                fields.forEach(field => {
-                    const fieldWrapper = document.createElement('div');
-                    fieldWrapper.className = 'space-y-1.5';
-
-                    fieldWrapper.innerHTML = `
-                        <label for="${field.id}" class="block text-xs font-semibold text-slate-700 tracking-wide uppercase">
-                            ${field.label} <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="text" id="${field.id}" required placeholder="Example TR01ATR1234"
-                               class="block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-4 text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm transition-all duration-200">
-                    `;
-                    dynamicFieldsContainer.appendChild(fieldWrapper);
-                });
-
-                // Smooth scale entry transition
-                dynamicCard.classList.remove('hidden');
-                setTimeout(() => {
-                    dynamicCard.classList.remove('scale-95', 'opacity-0');
-                    dynamicCard.classList.add('scale-100', 'opacity-100');
-                }, 50);
-
-            } else {
-                // Hide dynamic container smoothly if nothing selected
-                dynamicCard.classList.add('scale-95', 'opacity-0');
-                dynamicCard.classList.remove('scale-100', 'opacity-100');
-                setTimeout(() => {
-                    dynamicCard.classList.add('hidden');
-                    dynamicFieldsContainer.innerHTML = '';
-                }, 300);
-            }
-        });
 
         // Numeric increment helpers
         function adjustValue(id, change) {
@@ -524,25 +405,15 @@
             const saleLossLmsVal = parseInt(document.getElementById('saleLossLms').value) || 0;
             const totalBrands = formData.jd + formData.mm + formData.swaraj + formData.sonalika + formData.eicher + formData.escorts + formData.tafe + formData.nhf + formData.kubota + formData.solis + formData.others;
 
-          // Calculate raw decimal fractions (e.g., 0.3333 instead of 33.33)
-const marketShareDecimal = totalBrands > 0 ? (formData.jd / totalBrands) : 0;
-const piDecimal = totalBrands > 0 ? ((formData.jd + saleLossLmsVal) / totalBrands) : 0;
+            // Calculate raw decimal fractions (e.g., 0.3333 instead of 33.33)
+            const marketShareDecimal = totalBrands > 0 ? (formData.jd / totalBrands) : 0;
+            const piDecimal = totalBrands > 0 ? ((formData.jd + saleLossLmsVal) / totalBrands) : 0;
 
-// Safely pack the custom fields into the dynamic payload list as pure numbers
-formData.dynamicFields["Sale Loss in LMS"] = saleLossLmsVal;
-formData.dynamicFields["Total Volume"] = totalBrands;
-formData.dynamicFields["Market Share (%)"] = marketShareDecimal;
-formData.dynamicFields["PI (%)"] = piDecimal;
-            // Grab any active dynamic territory parameters (stored as text string)
-            const fields = smTerritoryMapping[smName];
-            if (fields) {
-                fields.forEach(field => {
-                    const inputElem = document.getElementById(field.id);
-                    if (inputElem) {
-                        formData.dynamicFields[field.label] = inputElem.value.trim();
-                    }
-                });
-            }
+            // Safely pack the custom fields into the dynamic payload list as pure numbers
+            formData.dynamicFields["Sale Loss in LMS"] = saleLossLmsVal;
+            formData.dynamicFields["Total Volume"] = totalBrands;
+            formData.dynamicFields["Market Share (%)"] = marketShareDecimal;
+            formData.dynamicFields["PI (%)"] = piDecimal;
 
             // Fire secure POST connection
             fetch(WEB_APP_URL, {
@@ -565,14 +436,6 @@ formData.dynamicFields["PI (%)"] = piDecimal;
                 
                 // Reset calculations preview panel
                 calculateLiveMetrics();
-                
-                // Hide territory container cleanly
-                dynamicCard.classList.add('scale-95', 'opacity-0');
-                dynamicCard.classList.remove('scale-100', 'opacity-100');
-                setTimeout(() => {
-                    dynamicCard.classList.add('hidden');
-                    dynamicFieldsContainer.innerHTML = '';
-                }, 300);
             })
             .catch(error => {
                 showAlert('error', 'Submission Failed', 'Something went wrong while saving your details. Please check your connection and try again.');
